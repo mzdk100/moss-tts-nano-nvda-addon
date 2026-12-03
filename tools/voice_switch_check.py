@@ -1,67 +1,47 @@
-"""Quick check that switching voice no longer reloads the ONNX models.
+"""Verify that switching voices reuses the loaded ONNX sessions."""
 
-Times the initial engine build (full model load) against set_voice() for a
-preset and a cloned WAV. After the fix the switches should be orders of
-magnitude faster than the initial build.
-
-    python tools/voice_switch_check.py
-"""
-
-import os
-import sys
+import argparse
+from pathlib import Path
 import time
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-for d in (
-    os.path.join(HERE, "..", "target", "release"),
-    os.path.join(HERE, "..", "addon", "synthDrivers", "_mossTtsNano"),
-):
-    d = os.path.abspath(d)
-    pyd = os.path.join(d, "moss_tts_nano_native.pyd")
-    dll = os.path.join(d, "moss_tts_nano_native.dll")
-    # Always refresh from the freshly built .dll: a stale .pyd would silently
-    # load old code and mask whether the fix actually works.
-    if os.path.exists(dll):
-        import shutil
-
-        shutil.copyfile(dll, pyd)
-    if os.path.exists(pyd):
-        if hasattr(os, "add_dll_directory"):
-            os.add_dll_directory(d)
-        sys.path.insert(0, d)
-        break
-
-import moss_tts_nano_native as native
-
-MODEL = "F:/moss-tts-nano/models/MOSS-TTS-Nano-100M-ONNX"
-CODEC = "F:/moss-tts-nano/models/MOSS-Audio-Tokenizer-Nano-ONNX"
-REF_WAV = "F:/moss-tts-nano/assets/test.wav"
+from smoke_test import _locate_module, _runtime_path
 
 
 def _timed(label, fn):
-    t = time.perf_counter()
-    fn()
-    dt = time.perf_counter() - t
-    print(f"[{label}] {dt * 1000:.0f} ms")
-    return dt
+    start = time.perf_counter()
+    result = fn()
+    elapsed = time.perf_counter() - start
+    print(f"[{label}] {elapsed * 1000:.0f} ms")
+    return result, elapsed
 
 
 def main():
-    build = _timed("initial build (full load)", lambda: globals().__setitem__(
-        "engine", native.TtsEngine(MODEL, CODEC, "Junhao")))
-    engine = globals()["engine"]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model-dir", default="F:/moss-tts-nano/models/MOSS-TTS-Nano-100M-ONNX")
+    parser.add_argument("--codec-dir", default="F:/moss-tts-nano/models/MOSS-Audio-Tokenizer-Nano-ONNX")
+    parser.add_argument("--ref-wav", default="F:/moss-tts-nano/assets/test.wav")
+    parser.add_argument("--native-dir", type=Path, help="directory containing the native extension and ONNX Runtime")
+    parser.add_argument("--device", default="cpu", help="cpu, directml:<adapter>, or cuda:<device>")
+    args = parser.parse_args()
+    directory = _locate_module(args.native_dir)
+    if directory is None:
+        parser.error("Build or extract the native extension and pass --native-dir.")
 
-    preset = _timed("set_voice preset", lambda: engine.set_voice(name="Junhao"))
-    clone = _timed("set_voice clone WAV", lambda: engine.set_voice(wav_path=REF_WAV))
+    import moss_tts_nano_native as native
 
-    # Sanity: still synthesizes after switching.
-    n = sum(len(c) for c in engine.speak("切换之后还能正常合成。"))
-    print(f"[synth after switch] {n} PCM bytes")
-
-    engine.terminate()
-    assert preset < build * 0.2, "preset switch not meaningfully faster -> still reloading?"
-    assert clone < build * 0.5, "clone switch not meaningfully faster -> still reloading?"
-    print("[ok] voice switching no longer reloads the models")
+    engine, build = _timed("load models", lambda: native.TtsEngine(
+        args.model_dir, args.codec_dir, "Junhao",
+        runtime_path=_runtime_path(directory, args.device), device=args.device,
+    ))
+    try:
+        _, preset = _timed("set preset voice", lambda: engine.set_voice(name="Junhao"))
+        _, clone = _timed("set cloned voice", lambda: engine.set_voice(wav_path=args.ref_wav))
+        count = sum(len(chunk) for chunk in engine.speak("The cloned voice is speaking."))
+        assert count > 0, "no audio after switching voice"
+        assert preset < build * 0.2, "preset changed too slowly"
+        assert clone < build * 0.5, "cloning took too long"
+    finally:
+        engine.terminate()
 
 
 if __name__ == "__main__":

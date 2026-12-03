@@ -1,12 +1,14 @@
 /models
 /target
-Cargo.lock
 /dist
 *.nvda-addon
 
 # Built native module + bundled models staged into the add-on tree
 /addon/synthDrivers/*.pyd
 /addon/synthDrivers/*.dll
+/addon/synthDrivers/_mossTtsNano/*.dll
+/addon/synthDrivers/_mossTtsNano/*.exe
+/addon/synthDrivers/_mossTtsNano/*.pyd
 /addon/synthDrivers/models/
 
 # Python bytecode / test artifacts

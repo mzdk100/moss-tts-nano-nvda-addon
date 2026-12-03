@@ -15,40 +15,40 @@ Run with a 64-bit Python 3.13 (matching NVDA 2026.1):
 """
 
 import argparse
-import os
+from pathlib import Path
+import shutil
 import sys
 import time
 import wave
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-# The built .pyd lives next to the models we copy in, or in target/release.
+HERE = Path(__file__).resolve().parent
 SEARCH_DIRS = [
     HERE,
-    os.path.join(HERE, "..", "addon", "synthDrivers", "_mossTtsNano"),
-    os.path.join(HERE, "..", "target", "release"),
+    HERE.parent / "addon" / "synthDrivers" / "_mossTtsNano",
+    HERE.parent / "target" / "release",
 ]
 
 
-def _locate_module():
+def _locate_module(directory=None):
     """Make the compiled extension importable, renaming the cdylib if needed."""
-    for d in SEARCH_DIRS:
-        d = os.path.abspath(d)
-        pyd = os.path.join(d, "moss_tts_nano_native.pyd")
-        dll = os.path.join(d, "moss_tts_nano_native.dll")
-        if not os.path.exists(pyd) and os.path.exists(dll):
-            try:
-                import shutil
-
-                shutil.copyfile(dll, pyd)
-            except OSError:
-                pass
-        if os.path.exists(pyd):
-            if hasattr(os, "add_dll_directory"):
-                os.add_dll_directory(d)
-            if d not in sys.path:
-                sys.path.insert(0, d)
-            return d
+    for path in [directory] if directory else SEARCH_DIRS:
+        path = path.resolve()
+        pyd = path / "moss_tts_nano_native.pyd"
+        dll = path / "moss_tts_nano_native.dll"
+        if dll.is_file():
+            shutil.copyfile(dll, pyd)
+        if pyd.is_file():
+            sys.path.insert(0, str(path))
+            return path
     return None
+
+
+def _runtime_path(native_dir, device):
+    directory = native_dir / "cuda" if device.startswith("cuda:") else native_dir
+    path = directory / "onnxruntime.dll"
+    if not path.is_file():
+        sys.exit(f"ONNX Runtime not found at {path}. Pass --native-dir from an extracted add-on.")
+    return str(path)
 
 
 def main():
@@ -57,10 +57,13 @@ def main():
     ap.add_argument("--codec-dir", default="F:/moss-tts-nano/models/MOSS-Audio-Tokenizer-Nano-ONNX")
     ap.add_argument("--text", default="你好，世界。This is a streaming inference test.")
     ap.add_argument("--voice", default="Junhao")
-    ap.add_argument("--out", default=os.path.join(HERE, "smoke_out.wav"))
+    ap.add_argument("--reference", type=Path, help="saved WAV, MP3 or FLAC reference to clone")
+    ap.add_argument("--out", default=str(HERE / "smoke_out.wav"))
+    ap.add_argument("--native-dir", type=Path, help="directory containing the native extension and ONNX Runtime")
+    ap.add_argument("--device", default="cpu", help="cpu, directml:<adapter>, or cuda:<device>")
     args = ap.parse_args()
 
-    where = _locate_module()
+    where = _locate_module(args.native_dir)
     if where is None:
         sys.exit("Could not find moss_tts_nano_native.pyd/.dll; build with `cargo build --release` first.")
     print(f"[i] loading extension from {where}")
@@ -70,9 +73,14 @@ def main():
     print(f"[i] module version: {getattr(native, '__version__', '?')}")
 
     t0 = time.perf_counter()
-    engine = native.TtsEngine(args.model_dir, args.codec_dir, args.voice)
+    engine = native.TtsEngine(args.model_dir, args.codec_dir, args.voice,
+                              runtime_path=_runtime_path(where, args.device), device=args.device)
     print(f"[i] engine built in {time.perf_counter() - t0:.2f}s "
           f"(sr={engine.sample_rate}, ch={engine.channels}, bits={engine.bits_per_sample})")
+    if args.reference:
+        t0 = time.perf_counter()
+        engine.set_voice(wav_path=str(args.reference.resolve()))
+        print(f"[i] reference voice ready in {time.perf_counter() - t0:.2f}s")
 
     # --- streaming run: time the first vs last chunk -----------------------
     t_start = time.perf_counter()
@@ -105,6 +113,7 @@ def main():
     engine.set_rate(50)
     print(f"[i] fast(rate=90) audio={len(fast)/2/engine.sample_rate:.2f}s "
           f"vs normal={audio_secs:.2f}s")
+    assert 0 < len(fast) < len(pcm), "increasing rate did not shorten the audio"
 
     # --- pitch / volume just must not crash --------------------------------
     engine.set_pitch(70)

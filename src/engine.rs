@@ -5,9 +5,10 @@
 use {
     crate::{
         audio::{Params, Pipeline, SAMPLE_RATE},
+        reference, runtime,
         stream::{AudioStream, ChunkMsg},
     },
-    crossbeam_channel::{Sender, bounded, unbounded},
+    crossbeam_channel::{SendTimeoutError, Sender, bounded, unbounded},
     futures_util::StreamExt,
     moss_tts_nano::{MossTtsNano, TtsError},
     pyo3::{
@@ -21,6 +22,7 @@ use {
             atomic::{AtomicBool, Ordering},
         },
         thread::{self, JoinHandle},
+        time::Duration,
     },
 };
 
@@ -63,25 +65,32 @@ pub struct TtsEngine {
     channels: u32,
     #[pyo3(get)]
     bits_per_sample: u32,
+    #[pyo3(get)]
+    device: String,
 }
 
 #[pymethods]
 impl TtsEngine {
     /// Build the engine. Blocks (GIL released) until the ONNX models are loaded.
     #[new]
-    #[pyo3(signature = (model_dir, codec_dir, voice = None))]
+    #[pyo3(signature = (model_dir, codec_dir, voice = None, *, runtime_path, device = "cpu"))]
     fn new(
         py: Python<'_>,
         model_dir: String,
         codec_dir: String,
         voice: Option<String>,
+        runtime_path: &str,
+        device: &str,
     ) -> PyResult<Self> {
         let voice = voice.unwrap_or_else(|| "Junhao".to_string());
+        py.detach(|| runtime::configure(Path::new(runtime_path), device))
+            .map_err(PyRuntimeError::new_err)?;
         let (cmd_tx, cmd_rx) = unbounded::<Command>();
         let (ready_tx, ready_rx) = bounded::<Result<(), String>>(1);
 
         let model_dir = PathBuf::from(model_dir);
         let codec_dir = PathBuf::from(codec_dir);
+        let cuda_device = runtime::cuda_device(device);
         let worker = thread::Builder::new()
             .name("moss-tts-worker".into())
             .spawn(move || {
@@ -89,6 +98,7 @@ impl TtsEngine {
                     model_dir,
                     codec_dir,
                     VoiceSpec::Preset(voice),
+                    cuda_device,
                     cmd_rx,
                     ready_tx,
                 )
@@ -104,6 +114,7 @@ impl TtsEngine {
                 sample_rate: SAMPLE_RATE,
                 channels: 1,
                 bits_per_sample: 16,
+                device: device.into(),
             }),
             Ok(Err(e)) => Err(PyRuntimeError::new_err(e)),
             Err(_) => Err(PyRuntimeError::new_err("worker exited during init")),
@@ -137,8 +148,7 @@ impl TtsEngine {
     }
 
     /// Switch voice. Pass `wav_path` to clone from a reference WAV, otherwise
-    /// `name` selects a built-in preset. Blocks (GIL released) while the engine
-    /// reloads its ONNX sessions.
+    /// `name` selects a built-in preset. Reuses the loaded ONNX sessions.
     #[pyo3(signature = (name = None, wav_path = None))]
     fn set_voice(
         &self,
@@ -187,7 +197,17 @@ impl TtsEngine {
     }
 
     /// Release the worker thread and its models.
-    fn terminate(&mut self) {
+    fn terminate(&mut self, py: Python<'_>) {
+        self.stop();
+        let _ = self.cmd_tx.send(Command::Shutdown);
+        if let Some(handle) = self.worker.take() {
+            let _ = py.detach(|| handle.join());
+        }
+    }
+}
+
+impl Drop for TtsEngine {
+    fn drop(&mut self) {
         self.stop();
         let _ = self.cmd_tx.send(Command::Shutdown);
         if let Some(handle) = self.worker.take() {
@@ -196,20 +216,27 @@ impl TtsEngine {
     }
 }
 
-impl Drop for TtsEngine {
-    fn drop(&mut self) {
-        let _ = self.cmd_tx.send(Command::Shutdown);
-        if let Some(handle) = self.worker.take() {
-            let _ = handle.join();
+fn send_audio(tx: &Sender<ChunkMsg>, cancel: &AtomicBool, mut msg: ChunkMsg) -> bool {
+    // A paused or abandoned consumer must not leave the worker stuck on a full queue.
+    while !cancel.load(Ordering::Relaxed) {
+        match tx.send_timeout(msg, Duration::from_millis(20)) {
+            Ok(()) => return true,
+            Err(SendTimeoutError::Disconnected(_)) => return false,
+            Err(SendTimeoutError::Timeout(pending)) => msg = pending,
         }
     }
+    false
 }
 
 /// Map NVDA's 0..100 onto `[lo, hi]` on a log scale, so the midpoint is the
-/// geometric mean (e.g. lo=0.5, hi=2.0 -> 50 maps to 1.0).
+/// neutral factor 1.0, including when the endpoints are asymmetric.
 fn map_log(value: i64, lo: f32, hi: f32) -> f32 {
-    let t = (value.clamp(0, 100) as f32) / 100.0;
-    (lo.ln() + (hi.ln() - lo.ln()) * t).exp()
+    let offset = (value.clamp(0, 100) as f32 - 50.0) / 50.0;
+    if offset < 0.0 {
+        lo.powf(-offset)
+    } else {
+        hi.powf(offset)
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -220,6 +247,7 @@ fn worker_main(
     model_dir: PathBuf,
     codec_dir: PathBuf,
     init_voice: VoiceSpec,
+    cuda_device: Option<i32>,
     cmd_rx: crossbeam_channel::Receiver<Command>,
     ready_tx: Sender<Result<(), String>>,
 ) {
@@ -234,14 +262,18 @@ fn worker_main(
         }
     };
 
-    let mut engine: Option<MossTtsNano> =
-        match rt.block_on(build_engine(&model_dir, &codec_dir, &init_voice)) {
-            Ok(engine) => Some(engine),
-            Err(e) => {
-                let _ = ready_tx.send(Err(e.to_string()));
-                return;
-            }
-        };
+    let mut engine: Option<MossTtsNano> = match rt.block_on(build_engine(
+        &model_dir,
+        &codec_dir,
+        &init_voice,
+        cuda_device,
+    )) {
+        Ok(engine) => Some(engine),
+        Err(e) => {
+            let _ = ready_tx.send(Err(e.to_string()));
+            return;
+        }
+    };
     let _ = ready_tx.send(Ok(()));
 
     while let Ok(cmd) = cmd_rx.recv() {
@@ -270,10 +302,12 @@ async fn build_engine(
     model_dir: &Path,
     codec_dir: &Path,
     voice: &VoiceSpec,
+    cuda_device: Option<i32>,
 ) -> Result<MossTtsNano, TtsError> {
     let mut builder = MossTtsNano::builder()
         .model_dir(model_dir)
-        .codec_dir(codec_dir);
+        .codec_dir(codec_dir)
+        .cuda_device(cuda_device);
     builder = match voice {
         VoiceSpec::Preset(name) => builder.voice(name),
         VoiceSpec::Clone(path) => builder.prompt_audio_path(path),
@@ -287,7 +321,13 @@ async fn build_engine(
 async fn apply_voice(engine: &mut MossTtsNano, spec: &VoiceSpec) -> Result<(), String> {
     match spec {
         VoiceSpec::Preset(name) => engine.set_voice(name).await.map_err(|e| e.to_string()),
-        VoiceSpec::Clone(path) => engine.set_prompt_audio(path).await.map_err(|e| e.to_string()),
+        VoiceSpec::Clone(path) => {
+            let prompt = reference::prepare(path)?;
+            engine
+                .set_prompt_audio(prompt.path())
+                .await
+                .map_err(|e| e.to_string())
+        }
     }
 }
 
@@ -319,19 +359,22 @@ fn run_speak(
         };
 
         let mut stream = engine.synth_stream(&text);
-        while let Some(item) = stream.next().await {
+        while !cancel.load(Ordering::Relaxed) {
+            let Some(item) = stream.next().await else {
+                break;
+            };
             if cancel.load(Ordering::Relaxed) {
                 return;
             }
             match item {
                 Ok(samples) => {
                     let bytes = pipeline.push(&samples);
-                    if !bytes.is_empty() && tx.send(Ok(bytes)).is_err() {
+                    if !bytes.is_empty() && !send_audio(&tx, &cancel, Ok(bytes)) {
                         return; // consumer gone
                     }
                 }
                 Err(e) => {
-                    let _ = tx.send(Err(e.to_string()));
+                    send_audio(&tx, &cancel, Err(e.to_string()));
                     return;
                 }
             }
@@ -340,7 +383,7 @@ fn run_speak(
         if !cancel.load(Ordering::Relaxed) {
             let tail = pipeline.finish();
             if !tail.is_empty() {
-                let _ = tx.send(Ok(tail));
+                send_audio(&tx, &cancel, Ok(tail));
             }
         }
         // `tx` dropped here -> AudioStream sees the channel close -> StopIteration.

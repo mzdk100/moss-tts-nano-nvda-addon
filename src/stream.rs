@@ -41,11 +41,14 @@ impl AudioStream {
     }
 
     fn __next__(&mut self, py: Python<'_>) -> PyResult<Option<Py<PyBytes>>> {
-        if self.finished {
+        if self.finished || self.cancel.load(Ordering::Relaxed) {
             return Ok(None);
         }
         // Release the GIL while waiting for the next chunk from the worker.
         let msg = py.detach(|| self.rx.recv());
+        if self.cancel.load(Ordering::Relaxed) {
+            return Ok(None);
+        }
         match msg {
             Ok(Ok(bytes)) => Ok(Some(PyBytes::new(py, &bytes).unbind())),
             Ok(Err(e)) => {
@@ -61,9 +64,8 @@ impl AudioStream {
     }
 
     /// Stop producing audio for this utterance (used by the driver on barge-in).
-    fn close(&mut self) {
+    fn close(&self) {
         self.cancel.store(true, Ordering::Relaxed);
-        self.finished = true;
     }
 }
 

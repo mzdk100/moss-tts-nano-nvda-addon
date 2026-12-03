@@ -1,26 +1,22 @@
-# MOSS-TTS-Nano add-on — install tasks
 # Copyright (C) 2026
 # Licensed under the Apache License, Version 2.0.
 
-"""Install/uninstall hooks.
+"""Preserve the original voice index during an upgrade from older versions."""
 
-Per NVDA guidance this file must NOT import the add-on's native module (the
-`.pyd`) or any DLL it ships, otherwise the files stay loaded and removal can
-fail. We only do light, pure-Python housekeeping here.
-"""
-
-import os
+from pathlib import Path
+import shutil
 
 import globalVars
 from logHandler import log
 
-_VOICE_STORE = os.path.join(globalVars.appArgs.configPath, "mossTtsNano_voices.json")
 
-
-def onUninstall():
-	# Remove the cloned-voice store written by the add-on, if present.
-	try:
-		if os.path.isfile(_VOICE_STORE):
-			os.remove(_VOICE_STORE)
-	except OSError:
-		log.warning("Could not remove MOSS-TTS-Nano voice store on uninstall", exc_info=True)
+def onInstall():
+	config_dir = Path(globalVars.appArgs.configPath)
+	old = config_dir / "mossTtsNano_voices.json"
+	backup = config_dir / "mossTtsNanoVoices" / "legacy-voices.json"
+	if old.is_file() and not backup.exists():
+		try:
+			backup.parent.mkdir(parents=True, exist_ok=True)
+			shutil.copyfile(old, backup)
+		except OSError:
+			log.warning("Could not preserve the old MOSS-TTS-Nano voice index", exc_info=True)

@@ -1,0 +1,179 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: sv\n"
+
+msgid "&Add voice..."
+msgstr "&Lägg till röst..."
+
+msgid "&Close"
+msgstr "St&äng"
+
+msgid "&Download and install"
+msgstr "&Hämta och installera"
+
+msgid "&Preview"
+msgstr "&Provlyssna"
+
+msgid "&Remove voice"
+msgstr "&Ta bort röst"
+
+msgid "&Stop preview"
+msgstr "&Stoppa provlyssning"
+
+msgid "&Use in NVDA"
+msgstr "A&nvänd i NVDA"
+
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "Automatic (from text)"
+msgstr "Automatiskt (från texten)"
+
+msgid "Availability"
+msgstr "Tillgänglighet"
+
+msgid "Available to download"
+msgstr "Kan hämtas"
+
+msgid "Built in"
+msgstr "Inbyggd"
+
+msgid "Choose a voice file"
+msgstr "Välj en röstfil"
+
+msgid "Clone from a &recording..."
+msgstr "Klona från en &inspelning..."
+
+msgid "Download a&ll"
+msgstr "Hämta a&lla"
+
+msgid "Downloading available voices..."
+msgstr "Hämtar tillgängliga röster..."
+
+msgid "Downloading voice..."
+msgstr "Hämtar rösten..."
+
+msgid "Fast response"
+msgstr "Snabb respons"
+
+msgid "HTTPS address of a WAV, MP3 or FLAC reference"
+msgstr "HTTPS-adress till referensljud i WAV, MP3 eller FLAC"
+
+msgid "Install a local &voice file..."
+msgstr "Installera en lokal &röstfil..."
+
+msgid "Install from a &web address..."
+msgstr "Installera från en &webbadress..."
+
+msgid "Install from a web address"
+msgstr "Installera från en webbadress"
+
+msgid "Install voice"
+msgstr "Installera röst"
+
+msgid "Installed"
+msgstr "Installerad"
+
+msgid "Installed {count} of {total} available voices."
+msgstr "Installerade {count} av {total} tillgängliga röster."
+
+msgid "Installing voice..."
+msgstr "Installerar rösten..."
+
+msgid "Language for &NVDA and previews"
+msgstr "Språk för &NVDA och provlyssning"
+
+msgid "MOSS-TTS-Nano &settings and voices..."
+msgstr "MOSS-TTS-Nano &inställningar och röster..."
+
+msgid "MOSS-TTS-Nano settings and voices"
+msgstr "MOSS-TTS-Nano inställningar och röster"
+
+msgid "NVDA could not activate MOSS-TTS-Nano."
+msgstr "NVDA kunde inte aktivera MOSS-TTS-Nano."
+
+msgid "Playback &buffer"
+msgstr "Uppspelnings&buffert"
+
+msgid "Preparing preview..."
+msgstr "Förbereder provlyssning..."
+
+msgid "Preview failed. {error}"
+msgstr "Provlyssningen misslyckades. {error}"
+
+msgid "Preview finished."
+msgstr "Provlyssningen är klar."
+
+msgid "Preview stopped."
+msgstr "Provlyssningen har stoppats."
+
+msgid "Re&fresh list"
+msgstr "&Uppdatera listan"
+
+msgid "Reference audio (*.wav;*.mp3;*.flac)|*.wav;*.mp3;*.flac"
+msgstr "Referensljud (*.wav;*.mp3;*.flac)|*.wav;*.mp3;*.flac"
+
+msgid "Reference audio saved."
+msgstr "Referensljudet har sparats."
+
+msgid "Reference language"
+msgstr "Referensspråk"
+
+msgid "Remove voice"
+msgstr "Ta bort röst"
+
+msgid "Remove {name} from the voice list?"
+msgstr "Ta bort {name} från röstlistan?"
+
+msgid "Removing voice..."
+msgstr "Tar bort rösten..."
+
+msgid "Save reference &audio..."
+msgstr "Spara referens&ljud..."
+
+msgid "Save reference audio"
+msgstr "Spara referensljud"
+
+msgid "Saving reference audio..."
+msgstr "Sparar referensljudet..."
+
+msgid "Showing saved entries for unavailable online sources."
+msgstr "Sparade poster visas för nätkällor som inte gick att nå."
+
+msgid "Smooth playback"
+msgstr "Jämn uppspelning"
+
+msgid "The model returned no audio."
+msgstr "Modellen gav inget ljud."
+
+msgid "Unspecified"
+msgstr "Ej angivet"
+
+msgid "Using {voice} in NVDA."
+msgstr "NVDA använder nu {voice}."
+
+msgid "V&oices"
+msgstr "R&öster"
+
+msgid "Voice"
+msgstr "Röst"
+
+msgid "Voice files (*.wav;*.mp3;*.flac;*.zip)|*.wav;*.mp3;*.flac;*.zip"
+msgstr "Röstfiler (*.wav;*.mp3;*.flac;*.zip)|*.wav;*.mp3;*.flac;*.zip"
+
+msgid "Voice installed."
+msgstr "Rösten är installerad."
+
+msgid "Voice list is up to date."
+msgstr "Röstlistan är uppdaterad."
+
+msgid "Voice name"
+msgstr "Röstnamn"
+
+msgid "Voice operation failed. {error}"
+msgstr "Röståtgärden misslyckades. {error}"
+
+msgid "Voice removed."
+msgstr "Rösten har tagits bort."
+
+msgid "Voices"
+msgstr "Röster"

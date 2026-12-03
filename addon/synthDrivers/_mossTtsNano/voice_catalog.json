@@ -1,0 +1,528 @@
+{
+  "OpenMOSS-Team/MOSS-TTS-Nano": [
+    {
+      "filename": "en_1.wav",
+      "name": "Trump",
+      "language": "en",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "1816ab428334ba2de49dcb8b0a10e17eb1835f7f1f7bcda13504e88f46bed1e8",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "en_2.wav",
+      "name": "Ava",
+      "language": "en",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "959cce9498f2bae964ca67136c2c02c7174922813b69aa435b27ec8759b44992",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "en_3.wav",
+      "name": "Bella",
+      "language": "en",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "563544e54f6dd66b24a4494fa40b8f9debd7cceb50ae47a149c14bc3610c4aff",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "en_4.wav",
+      "name": "Adam",
+      "language": "en",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "cdd4f0ba5a4c0499f5194f5767ffaa9e988ea912210e369f66e2812278ba45ff",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "en_5.wav",
+      "name": "en_5",
+      "language": "en",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "a0822692aafe818424d9902419ec46bd707bddc401ca1b5a2539229cfc2852e7",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "jp_1.mp3",
+      "name": "Sakura",
+      "language": "ja",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "5f2cdb58d8050a77f09f5444f43cbd17d56bf9c73d75b98cd994feb2af22dc02",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "jp_2.wav",
+      "name": "Saki",
+      "language": "ja",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "c44a65e55b7376a87607fdea5a6a5ab735c7aef2e007d1fc02a9f50d37bf11a4",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "jp_3.wav",
+      "name": "Mortis",
+      "language": "ja",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "585ff999d7219d6247863a1abc3b112c822fb8603e546146d788bcf14536c57e",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "jp_4.wav",
+      "name": "Umiri",
+      "language": "ja",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "58247506a362aaa347bc732d0196078e72b434046b9ddf3111c30878cdc10213",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "jp_5.wav",
+      "name": "Mei",
+      "language": "ja",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "cd4a8ef2dc90f080ec8e6abb40d4b3d40c3445d51e57a5244ee46dbba1b2dcf8",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "zh_1.wav",
+      "name": "Junhao",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "24c0cc85603d26017ac9c3ee89e0a03c66a193a5fdede5db74bb88f670d83723",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "zh_2.wav",
+      "name": "zh_2",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "92b9312ca9fbb6f351bc57ae123118a28bd773cfd62dda9fc59f372cea786143",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "zh_3.wav",
+      "name": "Zhiming",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "168d988f2d60773902862e5fd29fb0fad10468925b10a98995f6feb44ceb1cff",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "zh_4.wav",
+      "name": "Yuewen",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "965ba9c61ffbc4dc03b6441a5e22d08d26a747ff3536d669898d3975aebc8e72",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "zh_5.wav",
+      "name": "zh_5",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "89247d4db86a7dd921f16f805fbe513e7dd12631e5402aea02a94b4fa19560e7",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "zh_6.wav",
+      "name": "Lingyu",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "6e8b1a0edd604129a6b8bef1a2f3627ad7c4c6069ebb77e50e88781a4048c9c1",
+      "folder": "asserts/audio"
+    },
+    {
+      "filename": "en_2.wav",
+      "name": "Ava",
+      "language": "en",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "959cce9498f2bae964ca67136c2c02c7174922813b69aa435b27ec8759b44992",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_3.wav",
+      "name": "Bella",
+      "language": "en",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "563544e54f6dd66b24a4494fa40b8f9debd7cceb50ae47a149c14bc3610c4aff",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_4.wav",
+      "name": "Adam",
+      "language": "en",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "cdd4f0ba5a4c0499f5194f5767ffaa9e988ea912210e369f66e2812278ba45ff",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_6.wav",
+      "name": "en_6",
+      "language": "en",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "3383e1bf39b1458be79b1888a990059882aa1b36590bd7cd8aa02f355573d8d2",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_7.wav",
+      "name": "en_7",
+      "language": "en",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "ce22219381aa6839b8fee475f03c640fd628c20b0fcdb8cc79509f04dc83f878",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_8.wav",
+      "name": "Nathan",
+      "language": "en",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "582f8e1e3f3792d7b495e159c29a55bb95c4c46e90725c62807b4b12bf341603",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "jp_2.wav",
+      "name": "Saki",
+      "language": "ja",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "c44a65e55b7376a87607fdea5a6a5ab735c7aef2e007d1fc02a9f50d37bf11a4",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_1.wav",
+      "name": "Junhao",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "f64a53490acf7337358832d1da7c562e08e2f3caf4385727b318cdc4f4da50d2",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_10.wav",
+      "name": "Weiguo",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "53578fb5f8c53632569b700003b1ec941acd304af2e4061f6f4cf34d16baeaa5",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_11.wav",
+      "name": "Xiaoyu",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "cffa7c5d91c28895caf51c38418af9651c82a4e16a8e4c04e10991bf80cc04cc",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_3.wav",
+      "name": "Zhiming",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "406d80c599da92573719c7236fd4a93a49c9a8c5c51872118a6444558249d70d",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_4.wav",
+      "name": "Yuewen",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "360724ce411ddc94e866fe98ee3161349836bba16037ed7f209a1e807f4fd7fd",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_6.wav",
+      "name": "Lingyu",
+      "language": "zh",
+      "source": "OpenMOSS-Team/MOSS-TTS-Nano",
+      "digest": "f618138a1bcb6833e9092cb06c8993c1299cd587eb4dabe61232a4ca93288ae3",
+      "folder": "assets/audio"
+    }
+  ],
+  "MOSS-TTS-Nano": [
+    {
+      "filename": "en_2.wav",
+      "name": "Ava",
+      "language": "en",
+      "source": "MOSS-TTS-Nano",
+      "digest": "9b1609e9bae6dd530a0c4a5ba9e1d3fff250d2ba",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_3.wav",
+      "name": "Bella",
+      "language": "en",
+      "source": "MOSS-TTS-Nano",
+      "digest": "ed3d0fe42012ab5015d091525b7ba2c9021415c8",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_4.wav",
+      "name": "Adam",
+      "language": "en",
+      "source": "MOSS-TTS-Nano",
+      "digest": "39b00fea0cc55162c9b42f54ca128a9e3b1cd029",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_6.wav",
+      "name": "en_6",
+      "language": "en",
+      "source": "MOSS-TTS-Nano",
+      "digest": "6989b91d4583600fb5c8bc02be35df36ea22141c",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_7.wav",
+      "name": "en_7",
+      "language": "en",
+      "source": "MOSS-TTS-Nano",
+      "digest": "674c1e4f76946042f4a84b1448ae52d660069cce",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_8.wav",
+      "name": "Nathan",
+      "language": "en",
+      "source": "MOSS-TTS-Nano",
+      "digest": "5de9bb6db75ef1d59bf96f0208d8391f64f2f32d",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "jp_2.wav",
+      "name": "Saki",
+      "language": "ja",
+      "source": "MOSS-TTS-Nano",
+      "digest": "0319a88f55cd37697ad13ba7ed8b995e5b9f98d2",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_1.wav",
+      "name": "Junhao",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano",
+      "digest": "1966f0c7f97ac7cc2904a0bb74ac6d3adbcf060b",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_10.wav",
+      "name": "Weiguo",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano",
+      "digest": "7814ab2afd338728c040f495e76199eb1be20347",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_11.wav",
+      "name": "Xiaoyu",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano",
+      "digest": "0a2258edd941a53b8d6d9aac8c3f02dc9e43e8ad",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_3.wav",
+      "name": "Zhiming",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano",
+      "digest": "54f93190cc0a4dfbaa308af353b98cd684e77c8e",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_4.wav",
+      "name": "Yuewen",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano",
+      "digest": "57750ad00efd42f33019e2e5bdd4b46c9eff6ab9",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_6.wav",
+      "name": "Lingyu",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano",
+      "digest": "1cb86e2050c71b0d07b14963d59e5676f55b5e36",
+      "folder": "assets/audio"
+    }
+  ],
+  "MOSS-TTS-Nano-Reader": [
+    {
+      "filename": "en_1.wav",
+      "name": "Trump",
+      "language": "en",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "faa90fe2c2c3a870ff37913a3aafdf8e54bf9bfd",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_2.wav",
+      "name": "Ava",
+      "language": "en",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "9b1609e9bae6dd530a0c4a5ba9e1d3fff250d2ba",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_3.wav",
+      "name": "Bella",
+      "language": "en",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "ed3d0fe42012ab5015d091525b7ba2c9021415c8",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_4.wav",
+      "name": "Adam",
+      "language": "en",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "39b00fea0cc55162c9b42f54ca128a9e3b1cd029",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_5.wav",
+      "name": "en_5",
+      "language": "en",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "680bf4033aed7599899eb0b7aa7f93fffac215dc",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_6.wav",
+      "name": "en_6",
+      "language": "en",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "6989b91d4583600fb5c8bc02be35df36ea22141c",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_7.wav",
+      "name": "en_7",
+      "language": "en",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "674c1e4f76946042f4a84b1448ae52d660069cce",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "en_8.wav",
+      "name": "Nathan",
+      "language": "en",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "5de9bb6db75ef1d59bf96f0208d8391f64f2f32d",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "jp_1.wav",
+      "name": "Soyo",
+      "language": "ja",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "297813366d3e47fb60081248cdd95b76febba303",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "jp_2.wav",
+      "name": "Saki",
+      "language": "ja",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "0319a88f55cd37697ad13ba7ed8b995e5b9f98d2",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "jp_3.wav",
+      "name": "Mortis",
+      "language": "ja",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "fc705e0ff26ebb5ce1ddb8d99e00c1d5a6563474",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "jp_4.wav",
+      "name": "Umiri",
+      "language": "ja",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "fe3116d07854588e7456624cdadf25ea574ba29c",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "jp_5.wav",
+      "name": "Mei",
+      "language": "ja",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "e03040b0d0a892c486730e7510765461cb480602",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "jp_6.wav",
+      "name": "Anon",
+      "language": "ja",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "2ee98efd8e0fa497ab4564107b7756397c35fb63",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "jp_7.wav",
+      "name": "Arisa",
+      "language": "ja",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "d0cb8203616f884cdccba431d08e3afe9796eab5",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_1.wav",
+      "name": "Junhao",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "1966f0c7f97ac7cc2904a0bb74ac6d3adbcf060b",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_10.wav",
+      "name": "Weiguo",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "7814ab2afd338728c040f495e76199eb1be20347",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_11.wav",
+      "name": "Xiaoyu",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "0a2258edd941a53b8d6d9aac8c3f02dc9e43e8ad",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_2.wav",
+      "name": "zh_2",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "b8773cfb92b2bf9b4f25f92b7e9c98ad1185c302",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_3.wav",
+      "name": "Zhiming",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "54f93190cc0a4dfbaa308af353b98cd684e77c8e",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_4.wav",
+      "name": "Yuewen",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "57750ad00efd42f33019e2e5bdd4b46c9eff6ab9",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_5.wav",
+      "name": "zh_5",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "8f2cfbc1235a6332d36db566421cad94a8a114ed",
+      "folder": "assets/audio"
+    },
+    {
+      "filename": "zh_6.wav",
+      "name": "Lingyu",
+      "language": "zh",
+      "source": "MOSS-TTS-Nano-Reader",
+      "digest": "1cb86e2050c71b0d07b14963d59e5676f55b5e36",
+      "folder": "assets/audio"
+    }
+  ]
+}

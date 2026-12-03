@@ -1,6 +1,6 @@
 [package]
 name = "moss-tts-nano-nvda-addon"
-version = "0.1.0"
+version = "0.3.1"
 description = "Streaming neural text-to-speech for NVDA, powered by MOSS-TTS-Nano (ONNX) via a Rust/pyo3 native engine. True frame-by-frame streaming with low first-packet latency, voice cloning from local WAV files, and rate / pitch / volume control."
 edition = "2024"
 authors = ["SmileSky <mzdk100@foxmail.com>"]
@@ -15,11 +15,14 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # Streaming TTS engine (ONNX Runtime via `ort`, true frame-by-frame streaming).
-moss-tts-nano = "0.1"
+moss-tts-nano = { version = "=0.1.1", path = "vendor/moss-tts-nano" }
+# Keep the session API used by moss-tts-nano 0.1.1. Load the packaged
+# Microsoft DirectML build of ONNX Runtime instead of linking a CPU-only build.
+ort = { version = "=2.0.0-rc.12", features = ["load-dynamic"] }
+libloading = "0.9"
 
-# Python bindings. `extension-module` so we don't link libpython; `abi3-py313`
-# for a stable ABI loadable by NVDA 2026.1+ (CPython 3.13, x86_64).
-pyo3 = { version = "0.29", features = ["extension-module", "abi3-py313"] }
+# Link against the stable CPython 3.13 ABI used by 64-bit NVDA.
+pyo3 = { version = "0.29", features = ["abi3-py313", "generate-import-lib"] }
 
 # The engine API is async; we drive it on a dedicated worker thread with a
 # current-thread runtime.
@@ -31,9 +34,16 @@ futures-util = { version = "0.3", default-features = false }
 # caps how far the worker runs ahead of playback.
 crossbeam-channel = "0.5"
 
+# Enumerate the hardware adapters that DirectML can try during calibration.
+windows = { version = "0.62", features = ["Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common"] }
+serde_json = "1"
+
 # Pitch-preserving rate (`set_speed`), pitch (`set_pitch`) and volume control,
 # applied to the streamed f32 samples before handing PCM to NVDA.
 voxudio = { version = "0.7", features = ["sonic"] }
+# Some published OpenMOSS references contain FLAC audio.
+rodio = { version = "0.22", default-features = false, features = ["flac"] }
+tempfile = "3"
 
 # Release settings mirror the engine crate's recommendation: ONNX inference is
 # unusably slow in debug builds.

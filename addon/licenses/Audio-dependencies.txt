@@ -1,0 +1,7 @@
+The native extension uses unmodified Symphonia 0.5.5 audio decoder components.
+See Symphonia-MPL-2.0.txt for the license.
+The corresponding source is available at
+https://github.com/pdeljanov/Symphonia/tree/6d533f26150953a882a6a111ebd13f0abf7129d5
+
+The extension uses Rodio under Apache-2.0.
+Its source is available at https://github.com/RustAudio/rodio
